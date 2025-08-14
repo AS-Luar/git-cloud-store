@@ -1,0 +1,93 @@
+# VPS Backup System Configuration
+
+#____________DOCKER_VOLUMES____________
+# Docker volumes to backup
+docker_volumes:
+  - n8n_n8n_data        # N8N workflows + credentials (~137MB on VPS)
+  
+# Auto-discovered volumes (uncomment to include):
+# Volume discovery will populate this section automatically
+
+#____________HOME_DIRECTORIES____________
+# Home directory paths to backup
+
+# Auto-discovered volumes (uncomment to include):
+# - whatsapp-evolution-v1_postgres_data # ~47.7MB
+# - n8n_data                       # size unknown
+# - whatsapp-evolution-v1_evolution_instances # size unknown
+# - whatsapp-evolution-v1_evolution_store # size unknown
+# - whatsapp-evolution-v1_redis_data # size unknown
+# - whatsapp-evolution-v2_evolution_instances # size unknown
+# - whatsapp-evolution-v2_evolution_store # size unknown
+# - whatsapp-evolution-v2_redis_data # size unknown
+home_paths:
+  - ~/.ssh              # SSH keys (critical)
+  - ~/.pm2              # PM2 ecosystem (job configurations)
+  - ~/.logs             # Server-sentinel monitoring system
+  - ~/.bashrc           # Shell configuration (symlink to .config/bash/bashrc)
+  - ~/Documents/Dev/Docker  # Docker compose configurations
+
+#____________GITHUB_SETTINGS____________
+# GitHub backup repository
+github:
+  repo: "AS-Luar/vps-backups"
+  branch: "popos"
+  commit_message: "{user}@{machine} {timestamp}"
+
+#____________BACKUP_SETTINGS____________
+# Backup settings
+settings:
+  encryption_key_env: "BACKUP_ENCRYPTION_KEY"  # Environment variable name
+  temp_dir: "/tmp/vps-backup"                  # Temporary working directory
+  max_archive_size_mb: 400                     # Safety limit for VPS (2GB RAM)
+  compression_level: 6                         # Balance between speed and size
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#____________ADVANCED_CONFIGURATION____________
+# Advanced settings (usually overridden by environment variables)
+# These can be customized for different deployment environments
+
+backup:
+  # Base directory for backups (can override with BACKUP_BASE_DIRECTORY env var)
+  base_directory: "~/.backups"
+  # Subdirectory names (can override with BACKUP_CURRENT_DIR/BACKUP_ARCHIVE_DIR)
+  subdirectories:
+    current: "current"    # Active backup directory
+    archive: "last"       # Previous backup archive
+
+# Performance and timeout settings
+performance:
+  git_pack_threshold_mb: 50        # Git pack size threshold for history cleanup (GIT_PACK_THRESHOLD_MB)
+  file_split_limit_mb: 60          # File size limit before splitting (FILE_SPLIT_LIMIT_MB)  
+  docker_timeout_seconds: 120      # Docker operation timeouts in seconds
+  container_stop_timeout: 60       # CONTAINER_STOP_TIMEOUT
+  git_timeout_seconds: 30          # GIT_TIMEOUT_SECONDS
+
+# Docker configuration  
+docker:
+  # Base path for docker-compose files (can override with DOCKER_BASE_PATH)
+  base_path: "~/Documents/Dev/Docker"
